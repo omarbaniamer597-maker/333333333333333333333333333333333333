@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="stylesheet" href="css/user_doc.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البحر الأحمر للطاقة الشمسية - بوابة المستخدمين</title>
+    <link rel="icon" href="logo_icon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+               
+</head>
+<body>
+    <div class="container">
+        <div class="connection-status" id="connectionStatus"></div>
+        
+        <header>
+            <div class="logo">
+                <i class="fas fa-sun sun-icon" style="color: #f59e0b;"></i>
+                <h1>البحر الأحمر للطاقة الشمسية</h1>
+            </div>
+            <div class="user-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <div class="user-avatar" id="userAvatar">أ م</div>
+                    <div>
+                        <div id="userName">أحمد محمد</div>
+                        <div style="font-size: 12px;" id="userRole">عميل</div>
+                    </div>
+                    <button class="btn-outline" onclick="logout()" style="margin-right: 10px; padding: 8px 15px;">
+                        <i class="fas fa-sign-out-alt"></i> تسجيل خروج
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="login-form" id="loginForm">
+            <h2>تسجيل دخول المستخدم</h2>
+            <div class="form-group">
+                <label for="loginUsername">اسم المستخدم</label>
+                <input type="text" id="loginUsername" placeholder="أدخل اسم المستخدم" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPhone">رقم الهاتف</label>
+                <input type="tel" id="loginPhone" placeholder="أدخل رقم الهاتف" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">كلمة المرور</label>
+                <input type="password" id="loginPassword" placeholder="أدخل كلمة المرور" required>
+            </div>
+            <button class="btn" id="loginBtn">تسجيل الدخول</button>
+            <p style="text-align: center; margin-top: 25px; color: var(--text-color); opacity: 0.7;">
+                يمكن للمستخدمين المسجلين فقط الوصول إلى البوابة
+            </p>
+        </div>
+
+        <div class="access-denied" id="accessDenied">
+            <i class="fas fa-ban"></i>
+            <h2>تم رفض الوصول</h2>
+            <p>حسابك غير مسجل في النظام.</p>
+            <p>يرجى الاتصال بالإدارة للحصول على الوصول إلى البوابة.</p>
+            <button class="btn" onclick="goBackToLogin()" style="margin-top: 25px; width: auto;">
+                <i class="fas fa-arrow-right"></i> العودة لتسجيل الدخول
+            </button>
+        </div>
+
+        <div class="user-dashboard" id="userDashboard">
+            <!-- قسم الملف الشخصي -->
+            <div class="user-profile">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profileAvatar">أ م</div>
+                    <div class="profile-info">
+                        <h2 id="profileName">أحمد محمد</h2>
+                        <p>عميل منذ: <span id="registrationDate">2023-11-15</span></p>
+                    </div>
+                </div>
+                <div class="profile-details">
+                    <div class="detail-item">
+                        <span class="detail-label">اسم المستخدم</span>
+                        <span class="detail-value" id="profileUsername">ahmed_mohamed</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">رقم الهاتف</span>
+                        <span class="detail-value" id="profilePhone">+962-77-123-4567</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">العنوان</span>
+                        <span class="detail-value" id="profileAddress">شارع الملك عبد الله، عمان، الأردن</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">حجم النظام</span>
+                        <span class="detail-value" id="profileSystemSize">5.5 كيلو واط</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">سعر النظام</span>
+                        <span class="detail-value" id="profileSystemPrice">4,500 دينار أردني</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="welcome-section">
+                <h2>أهلاً وسهلاً، <span id="welcomeUserName">أحمد محمد</span>!</h2>
+                <p id="welcomeMessage">قم بإدارة مستنداتك وتتبع تقدمك من هنا.</p>
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-header">
+                    <div class="progress-title">تقدم إنجاز المستندات</div>
+                    <div class="progress-percentage" id="progressPercentage">27%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 27%;"></div>
+                </div>
+                <div class="progress-stats">
+                    <div>مكتمل: <span id="completedCount">4</span>/15</div>
+                    <div>متبقي: <span id="remainingCount">11</span></div>
+                </div>
+            </div>
+
+            <div class="documents-section">
+                <h3 class="section-title">مستنداتك المطلوبة</h3>
+                <div class="documents-grid" id="documentsGrid">
+                    <!-- سيتم تحميل المستندات هنا -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 شركة شمس البحر الأحمر لحلول الطاقة البديلة - البوابة الآمنة للمستخدمين</p>
+        <p>الوصول مقصور على المستخدمين المسجلين فقط</p>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/user_doc.js"></script>
+</body>
+</html>
